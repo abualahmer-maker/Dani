@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#ffe6f0,#fff);
+    text-align:center;
+    padding:20px;
+}
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    max-width:800px;
+    margin:auto;
+    box-shadow:0 0 20px rgba(0,0,0,.15);
+}
+button{
+    background:#ff4d88;
+    border:none;
+    padding:12px 22px;
+    border-radius:12px;
+    color:white;
+    font-size:18px;
+    margin:10px;
+    cursor:pointer;
+}
+.hidden{display:none;}
+.timer{font-size:26px;color:red;margin-top:15px;}
+.black{
+    background:black;
+    color:white;
+}
+.letter{
+    text-align:right;
+    white-space:pre-wrap;
+    line-height:1.9;
+}
+img{width:200px;}
+</style>
+</head>
+<body>
+
+<div class="card" id="p1">
+<img src="https://i.imgur.com/0y8Ftya.png"><br>
+<h2>ياهلا باحلى بنية بالدنيا كلها ، دويدني الحلوة</h2>
+<p>صُنِعَ بواسطة المخلص لكِ محمد</p>
+<button onclick="show('p2')">التالي</button>
+</div>
+
+<div class="card hidden" id="p2">
+<p>يرجى الاجابة بكامل الصراحة</p>
+<h3>تحبيني؟ 😉</h3>
+<button onclick="show('dignity')">اي احبك هواي ❤️</button>
+<button onclick="wrong()">لا ما احبك 😛</button>
+</div>
+
+<div class="card hidden" id="wrong">
+<h3>هههههااااييي عبالج ما ادري تختارين هاي</h3>
+<p>ابلعي ماكو صفحة ثانية</p>
+<div class="timer" id="wt">5</div>
+</div>
+
+<div class="card hidden" id="dignity">
+<h3>اختبار الكرامة</h3>
+<p>هل ترين نفسك فتاة قوية مستقلة لا تقع بالحب بسهولة؟</p>
+<button onclick="dignityAnswer()">نعم</button>
+<button onclick="dignityAnswer()">أكيد</button>
+</div>
+
+<div class="card hidden" id="jealous">
+<h3>تبقى 10 ثواني قبل أن أسمي بنت ثانية في حياتي…</h3>
+<div class="timer" id="jt">10</div>
+</div>
+
+<div class="card hidden" id="lie">
+<button onclick="lieAlert()">اضغطي هنا لو تحسين إنك مو مهتمة أبدًا</button>
+<br><br>
+<button onclick="show('care')">التالي</button>
+</div>
+
+<div class="card hidden" id="care">
+<h3>لما أتأخر بالرد وتكولين لبستني، أنتِ:</h3>
+<button onclick="show('delete')">يهمني</button>
+<button onclick="fail()">ولا يهمني ×2</button>
+<button onclick="fail()">ولا يهمني ×3</button>
+<button onclick="fail()">ولا يهمني ×4</button>
+</div>
+
+<div class="card hidden black" id="delete">
+<button onclick="deleteMohammed()">حذف محمد من حياتك نهائيًا</button>
+</div>
+
+<div class="card hidden" id="iq">
+<h3>لو اختفى محمد فجأة، أول ردّة فعل الج:</h3>
+<button onclick="cold()">عادي</button>
+<button onclick="cold()">أكمّل يومي</button>
+<button onclick="cold()">أضحك</button>
+<button onclick="show('finalLetter')">اموتن وعلي شعندي غيره</button>
+</div>
+
+<div class="card hidden letter" id="finalLetter">
+أكتبكِ لا من غرفة،
+بل من آخر نقطةٍ في قلبي لم تَمَسَّها النجاة.
+الحرارة صفر…
+وأنا أرتديكِ كما يرتدي الجندي اسمه الأخير قبل المعركة،
+أشدّكِ على صدري،
+فأدفأ كما تدفأ الكنائس حين تتعب السماء وتُشعل الشموع.
+
+أحبكِ…
+لا لأن الساعة قالت ذلك،
+ولا لأن الليلة تحتفل،
+بل لأنني منذ عرفتكِ
+لم أعد أعيش في تقويم،
+بل في قلب.
+
+أنا لكِ،
+كما لم يكن أحدٌ لأحد،
+وكما لن يكون أحدٌ بعدي لأحد.
+
+المُخلِص لكِ  
+محمد 🤍
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+
+    if(id==="jealous"){
+        let t=10;
+        let el=document.getElementById("jt");
+        let x=setInterval(()=>{
+            t--;
+            el.innerText=t;
+            if(t<=0){
+                clearInterval(x);
+                alert("اشاقة… قابل عندي حياة بدونج أصلًا");
+                show("lie");
+            }
+        },1000);
+    }
+}
+
+function wrong(){
+    show("wrong");
+    let t=5;
+    let el=document.getElementById("wt");
+    let x=setInterval(()=>{
+        t--;
+        el.innerText=t;
+        if(t<=0){
+            clearInterval(x);
+            show("p2");
+        }
+    },1000);
+}
+
+function dignityAnswer(){
+    alert("تم تسجيلك رسميًا ضمن قائمة الفتيات اللواتي كذبن على أنفسهن بسبب محمد 😌");
+    show("jealous");
+}
+
+function lieAlert(){
+    alert("تم اكتشاف كذبة عاطفية 😏");
+}
+
+function fail(){
+    alert("الكذبة جبيرة كلش… عيدي الاختبار");
+}
+
+function deleteMohammed(){
+    document.getElementById("delete").innerHTML =
+    "<h2>فشل الحذف</h2><p>السبب: انتِ نظام تشغيل القلب 🤍</p><button onclick=\"show('iq')\">التالي</button>";
+}
+
+function cold(){
+    alert("برود مو مقنع… عيدي الاختبار");
+}
+</script>
+
+</body>
+</html>
